@@ -32,7 +32,8 @@ app.get('/books', (req, res) => {
 app.get('/books/:id', (req, res) => {
     const book = books.find(b => b.id == req.params.id);
     if(book){
-        res.send(book.title);
+        res.json(book);
+        
     }
     else{ res.send("404")}
     });
